@@ -1,0 +1,38 @@
+---
+import { aiGuides } from "../../consts/site-info";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section id="ia" class="py-24" aria-labelledby="ia-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading id="ia-title" eyebrow="// 05 · Centro de Innovación & IA" title="IA local para emprendedores">
+      Guías prácticas para usar modelos open-source en tu PYME, con tus datos bajo tu control.
+    </SectionHeading>
+
+    <pre
+      class="mx-auto mt-10 max-w-xl overflow-x-auto rounded-xl border border-line bg-card p-5 font-mono text-sm text-muted"
+      aria-label="Ejemplo de comando"><code><span class="text-cyan">$</span> ollama run llama3.2 <span class="text-neutral">"Resume las ventas de esta semana"</span></code></pre>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        aiGuides.map((g) => (
+          <li>
+            <a
+              href={g.href}
+              target="_blank"
+              rel="noopener"
+              class="flex h-full flex-col rounded-xl border border-line bg-card p-6 transition-colors hover:border-accent/60"
+            >
+              <span class="w-fit rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">{g.level}</span>
+              <h3 class="mt-4 text-lg font-semibold">{g.title}</h3>
+              <p class="mt-2 flex-1 text-sm text-muted">{g.detail}</p>
+              <span class="mt-6 text-sm font-semibold text-accent">
+                Leer guía <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

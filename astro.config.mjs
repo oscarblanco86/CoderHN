@@ -8,5 +8,5 @@ export default defineConfig({
   adapter: netlify(),
   output: 'server',
   vite: {    plugins: [tailwindcss()],  },
-  site: 'https://coderhn.netlify.app',
+  site: 'https://coderhn.dev',
 });

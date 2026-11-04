@@ -1,24 +1,107 @@
-<header style="background: var(--gradient); padding: 1rem 2rem; color: white;">
-  <div style="display: flex; align-items: center; justify-content: space-between; 
-              max-width: 1200px; margin: 0 auto; 
-              background-color: rgba(255,255,255, 0.5); 
-              border-radius: 10px; padding: 0 1.5rem;">
-    
-    <!-- Left side -->
-    <a href="/" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
-      <img src="/LogoTransparent.png" alt="CoderHN Logo" style="height: 40px; margin-right: 0.5rem;" />
-      <h1 style="margin: 0; font-size: 1.5rem;">CoderHN</h1>
+---
+import { siteInfo, navItems, whatsapp } from "../consts/site-info";
+
+const waUrl = whatsapp("Hola CoderHN, quiero hablar con ustedes directamente.");
+const linkClass = "text-sm font-medium text-muted hover:text-neutral transition-colors";
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-base/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Principal">
+    <a href="/" class="flex items-center gap-2 font-semibold text-neutral" aria-label={`${siteInfo.name} — inicio`}>
+      <span class="font-mono text-lg font-bold text-cyan" aria-hidden="true">&lt;/&gt;</span>
+      <span class="text-lg tracking-tight">Coder<span class="text-accent">HN</span></span>
     </a>
 
-    <!-- Right side -->
-    <div style="display: flex; gap: 0.5rem;">
-      <a href="https://instagram.com/coderhn" target="_blank" rel="noopener noreferrer">
-        <img src="/instagram-150.png" alt="Instagram" style="height: 24px;">
-      </a>
-      <a href="https://facebook.com/coderhn" target="_blank" rel="noopener noreferrer">
-        <img src="/facebook-150.png" alt="Facebook" style="height: 24px;">
-      </a>
-    </div>
+    <ul class="hidden items-center gap-8 lg:flex">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class={linkClass}
+              {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+            >
+              {item.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
-  </div>
+    <div class="flex items-center gap-2">
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:inline-flex"
+      >
+        Contacto Directo
+      </a>
+
+      <!-- Menú móvil: Popover API nativa, sin JavaScript -->
+      <button
+        type="button"
+        popovertarget="mobile-menu"
+        class="inline-flex size-10 items-center justify-center rounded-lg text-neutral hover:bg-card lg:hidden"
+      >
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6" aria-hidden="true">
+          <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </nav>
 </header>
+
+<div
+  id="mobile-menu"
+  popover
+  class="m-0 ml-auto h-dvh w-full max-w-xs border-l border-line bg-base p-6 text-neutral backdrop:bg-black/60 lg:hidden"
+>
+  <div class="flex items-center justify-between">
+    <span class="font-mono font-bold text-cyan">&lt;/&gt; CoderHN</span>
+    <button
+      type="button"
+      popovertarget="mobile-menu"
+      popovertargetaction="hide"
+      class="inline-flex size-10 items-center justify-center rounded-lg hover:bg-card"
+    >
+      <span class="sr-only">Cerrar menú</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6" aria-hidden="true">
+        <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+  <ul class="mt-8 space-y-1">
+    {
+      navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block rounded-lg px-3 py-2 text-base font-medium hover:bg-card"
+            data-close-menu
+            {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+          >
+            {item.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a
+    href={waUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-8 block rounded-lg bg-accent px-4 py-3 text-center font-semibold text-white hover:bg-accent-hover"
+  >
+    Contacto Directo
+  </a>
+</div>
+
+<script>
+  // Cierra el menú al tocar un enlace ancla.
+  const menu = document.getElementById("mobile-menu");
+  menu?.querySelectorAll("[data-close-menu]").forEach((a) =>
+    a.addEventListener("click", () => menu.hidePopover?.()),
+  );
+</script>

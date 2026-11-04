@@ -1,40 +1,54 @@
-<section style="
-  text-align: center;
-  padding: 4rem 2rem;
-  background: linear-gradient(135deg, rgba(0,191,165,0.9), rgba(38,198,218,0.9));
-  color: white;
-">
-  <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">
-    Soluciones Digitales Para Tu Negocio
-  </h2>
-  <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">
-   Ayudamos a negocios hondureños a tener presencia digital profesional — desde sus redes sociales hasta su tienda en línea.
-  </p>
-  <a href="#servicios" style="
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.8rem 1.5rem;
-    background: white;
-    color: #00838f;
-    border-radius: 8px;
-    font-weight: bold;
-    text-decoration: none;
-  ">Conoce nuestros servicios</a>
-  <a
-  href="#"
-    onclick="window.open(`https://wa.me/${['5','0','4','98983533'].join('')}?text=Hola%20CoderHN%2C%20me%20interesa%20saber%20más%20sobre%20sus%20servicios`); return false;"
-    style="
-      display: inline-block;
-      margin-top: 1rem;
-      margin-left: 1rem;
-      padding: 0.8rem 1.5rem;
-      background: #25D366;
-      color: white;
-      border-radius: 8px;
-      font-weight: bold;
-      text-decoration: none;
-    "
+---
+import { whatsapp } from "../consts/site-info";
+
+const kitUrl = whatsapp("Hola CoderHN, quiero cotizar el Kit de Presencia Digital.");
+---
+
+<section class="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+  <!-- Fondo: rejilla sutil + halo de color -->
+  <div
+    class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+    aria-hidden="true"
   >
-    💬 Escríbenos por WhatsApp
-  </a>
+  </div>
+  <div
+    class="absolute top-0 left-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-4 py-1.5 font-mono text-xs text-cyan">
+      <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+      Agencia de ingeniería digital · Honduras
+    </p>
+
+    <h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+      Infraestructura Digital y
+      <span class="bg-gradient-to-r from-cyan to-accent bg-clip-text text-transparent">Soluciones de Software</span>
+      para tu Negocio
+    </h1>
+
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+      Transformamos la presencia de tu empresa con dominios corporativos, correos profesionales, licencias oficiales y
+      software a la medida.
+    </p>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href={kitUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full rounded-lg bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition-colors hover:bg-accent-hover sm:w-auto"
+      >
+        Cotizar Kit Digital
+      </a>
+      <a
+        href="#kit-digital"
+        class="w-full rounded-lg border border-line bg-card/50 px-7 py-3.5 font-semibold text-neutral transition-colors hover:border-muted sm:w-auto"
+      >
+        Ver Servicios
+      </a>
+    </div>
+  </div>
 </section>

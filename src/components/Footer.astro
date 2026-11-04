@@ -1,9 +1,51 @@
-<footer style="
-  text-align: center;
-  padding: 2rem;
-  background: var(--gradient);
-  color: white;
-  margin-top: 3rem;
-">
-  <p>&copy; {new Date().getFullYear()} CoderHN - Soluciones Digitales</p>
+---
+import { siteInfo, navItems, whatsapp } from "../consts/site-info";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-base">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <a
+      href={siteInfo.blogUrl}
+      target="_blank"
+      rel="noopener"
+      class="group flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-8 transition-colors hover:border-cyan/60 sm:flex-row sm:items-center"
+    >
+      <div>
+        <p class="font-mono text-sm text-cyan">blog.coderhn.dev</p>
+        <p class="mt-2 text-lg font-semibold text-pretty">
+          ¿Eres desarrollador o reclutador? Explora nuestro blog de ingeniería y proyectos Open Source
+        </p>
+      </div>
+      <span class="flex-none font-semibold text-accent group-hover:text-cyan">Ir al blog <span aria-hidden="true">↗</span></span>
+    </a>
+
+    <div class="mt-12 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+      <a href="/" class="flex items-center gap-2 font-semibold">
+        <span class="font-mono font-bold text-cyan" aria-hidden="true">&lt;/&gt;</span>
+        <span>Coder<span class="text-accent">HN</span></span>
+      </a>
+      <nav aria-label="Pie de página">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          {navItems.map((item) => <li><a href={item.href} class="hover:text-neutral">{item.name}</a></li>)}
+          <li><a href="/politica-de-privacidad" class="hover:text-neutral">Privacidad</a></li>
+          <li><a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="hover:text-neutral">WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10 space-y-3 border-t border-line pt-8 text-xs leading-relaxed text-muted">
+      <p>
+        Las marcas y nombres comerciales mencionados (incluyendo Windows, Office, Odoo) pertenecen a sus respectivos
+        titulares.
+      </p>
+      <p>
+        Los cálculos y fórmulas deportivas en nuestros repositorios educativos (incluyendo VDOT y zonas Karvonen) se
+        utilizan exclusivamente con fines académicos e investigativos, respetando los derechos de propiedad intelectual de
+        sus autores.
+      </p>
+      <p class="pt-2 font-mono">&copy; {year} {siteInfo.name} · Hecho en Honduras con Astro</p>
+    </div>
+  </div>
 </footer>

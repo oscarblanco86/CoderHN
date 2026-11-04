@@ -1,19 +1,27 @@
 ---
+import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
-import Projects from "../components/Projects.astro";
-import ContactForm from "../components/ContactForm.astro";
+import DigitalKit from "../components/home/DigitalKit.astro";
+import Licenses from "../components/home/Licenses.astro";
+import Templates from "../components/home/Templates.astro";
+import Erp from "../components/home/Erp.astro";
+import AiHub from "../components/home/AiHub.astro";
 import Footer from "../components/Footer.astro";
-import Layout from "../layouts/Layout.astro";
+
+// El sitio usa output 'server' (formulario de contacto); la home se genera estática.
+export const prerender = true;
 ---
 
-<Layout title="CoderHN | Soluciones Digitales Para Tu Negocio">
+<Layout>
   <Header />
   <main>
     <Hero />
-    <Services />
-    <Projects />
+    <DigitalKit />
+    <Licenses />
+    <Templates />
+    <Erp />
+    <AiHub />
   </main>
   <Footer />
 </Layout>

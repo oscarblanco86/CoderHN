@@ -1,17 +1,44 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fira-code";
 
-:root {
-        --gradient: linear-gradient(135deg, #00bfa5, #00838f, #26c6da);
-        --text-color: #1c1c1c;
-      }
-      body {
-        margin: 0;
-        font-family: 'Ubuntu', sans-serif;
-        color: var(--text-color);
-        background: #f7f9fa;
-      }
-      main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
+/*
+ * Tailwind v4: la configuración del tema vive aquí (CSS-first),
+ * reemplaza al antiguo tailwind.config.mjs.
+ * Genera utilidades como bg-base, bg-card, text-accent, font-mono, etc.
+ */
+@theme {
+  --color-base: #0f172a;
+  --color-card: #1e293b;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-cyan: #22d3ee;
+  --color-neutral: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-line: #334155;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-base text-neutral font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,48 +1,72 @@
 ---
+import { siteInfo } from "../consts/site-info";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+}
+
 const {
-  title = "CoderHN | Agencia Digital en Honduras",
-  description = "Ayudamos a negocios hondureños a crecer en el mundo digital con páginas web profesionales y estrategias en redes sociales.",
-  canonical = Astro.url.href,
+  title = siteInfo.title,
+  description = siteInfo.description,
+  image = siteInfo.ogImage,
+  type = "website",
 } = Astro.props;
+
+const site = Astro.site ?? new URL(siteInfo.url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteInfo.name,
+  url: siteInfo.url,
+  image: ogImage,
+  description: siteInfo.description,
+  areaServed: { "@type": "Country", name: "Honduras" },
+  sameAs: [siteInfo.blogUrl],
+};
 ---
 
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="generator" content={Astro.generator} />
 
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
 
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="/banner.webp" />
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteInfo.name} />
+    <meta property="og:locale" content={siteInfo.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:width" content={String(siteInfo.ogImageWidth)} />
+    <meta property="og:image:height" content={String(siteInfo.ogImageHeight)} />
+    <meta property="og:image:alt" content={`${siteInfo.name} — Infraestructura digital`} />
 
-  <link rel="icon" type="image/x-icon" href="/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <style>
-      :root {
-        --gradient: linear-gradient(135deg, #00bfa5, #00838f, #26c6da);
-        --text-color: #1c1c1c;
-      }
-      body {
-        margin: 0;
-        font-family: "Ubuntu", sans-serif;
-        color: var(--text-color);
-        background: #f7f9fa;
-      }
-      main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />
