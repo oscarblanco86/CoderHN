@@ -1,0 +1,16 @@
+# Netlify redirects — https://docs.netlify.com/routing/redirects/
+# `!` fuerza la regla aunque exista un archivo/ruta en esa URL.
+
+# Planes antiguos → home
+/servicios/emprendedor     /                             301!
+/servicios/emprendedor/    /                             301!
+/servicios/ecommerce       /                             301!
+/servicios/ecommerce/      /                             301!
+
+# El español vive en la raíz: /es/... → /...
+/es                        /                             301!
+/es/*                      /:splat                       301!
+
+# Blog técnico en subdominio externo
+/blog                      https://blog.coderhn.dev      301!
+/blog/*                    https://blog.coderhn.dev/:splat  301!

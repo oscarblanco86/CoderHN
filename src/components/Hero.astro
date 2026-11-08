@@ -1,18 +1,20 @@
 ---
-import { whatsapp } from "../consts/site-info";
+import { sectionIds, whatsapp } from "../consts/site-info";
+import { getLang, useTranslations } from "../i18n/utils";
 
-const kitUrl = whatsapp("Hola CoderHN, quiero cotizar el Kit de Presencia Digital.");
+const t = useTranslations(getLang(Astro.currentLocale));
+const kitUrl = whatsapp(t.wa.default);
 ---
 
 <section class="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
-  <!-- Fondo: rejilla sutil + halo de color -->
+  <!-- Fondo: rejilla sutil + halo de color (se adaptan al tema vía --grid / --accent) -->
   <div
-    class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+    class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
     aria-hidden="true"
   >
   </div>
   <div
-    class="absolute top-0 left-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"
+    class="absolute top-0 left-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-[120px] dark:bg-accent/20"
     aria-hidden="true"
   >
   </div>
@@ -20,18 +22,17 @@ const kitUrl = whatsapp("Hola CoderHN, quiero cotizar el Kit de Presencia Digita
   <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
     <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-4 py-1.5 font-mono text-xs text-cyan">
       <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
-      Agencia de ingeniería digital · Honduras
+      {t.hero.badge}
     </p>
 
     <h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-      Infraestructura Digital y
-      <span class="bg-gradient-to-r from-cyan to-accent bg-clip-text text-transparent">Soluciones de Software</span>
-      para tu Negocio
+      {t.hero.titleStart}
+      <span class="bg-gradient-to-r from-cyan to-accent bg-clip-text text-transparent">{t.hero.titleHighlight}</span>
+      {t.hero.titleEnd}
     </h1>
 
     <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-      Transformamos la presencia de tu empresa con dominios corporativos, correos profesionales, licencias oficiales y
-      software a la medida.
+      {t.hero.subtitle}
     </p>
 
     <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -41,13 +42,13 @@ const kitUrl = whatsapp("Hola CoderHN, quiero cotizar el Kit de Presencia Digita
         rel="noopener noreferrer"
         class="w-full rounded-lg bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition-colors hover:bg-accent-hover sm:w-auto"
       >
-        Cotizar Kit Digital
+        {t.hero.primaryCta}
       </a>
       <a
-        href="#kit-digital"
+        href={`#${sectionIds.services}`}
         class="w-full rounded-lg border border-line bg-card/50 px-7 py-3.5 font-semibold text-neutral transition-colors hover:border-muted sm:w-auto"
       >
-        Ver Servicios
+        {t.hero.secondaryCta}
       </a>
     </div>
   </div>

@@ -1,4 +1,6 @@
 ---
+// Home bilingüe: el idioma sale de Astro.currentLocale (/ = es, /en/ = en).
+// src/pages/en/index.astro reutiliza este mismo componente.
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
@@ -13,7 +15,7 @@ import Footer from "../components/Footer.astro";
 export const prerender = true;
 ---
 
-<Layout>
+<Layout translated>
   <Header />
   <main>
     <Hero />

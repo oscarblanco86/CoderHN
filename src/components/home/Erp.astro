@@ -1,34 +1,30 @@
 ---
-import { erpModules, whatsapp } from "../../consts/site-info";
-import SectionHeading from "./SectionHeading.astro";
+import { sectionIds, whatsapp } from "../../consts/site-info";
+import { getLang, useTranslations } from "../../i18n/utils";
 
-const ctaUrl = whatsapp("Hola CoderHN, quiero una demo de Odoo ERP para mi empresa.");
+const t = useTranslations(getLang(Astro.currentLocale));
+const ctaUrl = whatsapp(t.wa.erp);
 ---
 
-<section id="erp" class="border-y border-line/60 bg-card/30 py-24" aria-labelledby="erp-title">
+<section id={sectionIds.erp} class="border-y border-line/60 bg-card/30 py-24" aria-labelledby="erp-title">
   <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
     <div>
-      <p class="font-mono text-sm text-cyan">// 04 · Soluciones Empresariales</p>
-      <h2 id="erp-title" class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-        Automatiza tu operación con Odoo ERP &amp; Cloud
-      </h2>
-      <p class="mt-4 text-lg text-muted text-pretty">
-        Deja las hojas de cálculo. Implementamos, configuramos y alojamos Odoo para que inventario, ventas y facturación
-        hablen el mismo idioma.
-      </p>
+      <p class="font-mono text-sm text-cyan">{t.erp.eyebrow}</p>
+      <h2 id="erp-title" class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{t.erp.title}</h2>
+      <p class="mt-4 text-lg text-muted text-pretty">{t.erp.subtitle}</p>
       <a
         href={ctaUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="mt-8 inline-flex rounded-lg bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-hover"
       >
-        Solicitar demo
+        {t.erp.cta}
       </a>
     </div>
 
     <ul class="grid gap-4 sm:grid-cols-2">
       {
-        erpModules.map((m, i) => (
+        t.erp.modules.map((m, i) => (
           <li class="rounded-xl border border-line bg-card p-6">
             <span class="font-mono text-xs text-muted">0{i + 1}</span>
             <h3 class="mt-2 font-semibold">{m.name}</h3>

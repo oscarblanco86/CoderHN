@@ -1,65 +1,71 @@
 ---
-import { templates, whatsapp } from "../../consts/site-info";
+import { sectionIds, templateDemos, whatsapp } from "../../consts/site-info";
+import { getLang, useTranslations } from "../../i18n/utils";
 import SectionHeading from "./SectionHeading.astro";
+
+const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<section id="landings" class="py-24" aria-labelledby="landings-title">
+<section id={sectionIds.templates} class="py-24" aria-labelledby="landings-title">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <SectionHeading id="landings-title" eyebrow="// 03 · Astro Showcase" title="Plantillas web listas para tu sector">
-      Sitios estáticos que cargan en milisegundos y puntúan 100/100 en Lighthouse. Elige una base y la adaptamos a tu marca.
+    <SectionHeading id="landings-title" eyebrow={t.templates.eyebrow} title={t.templates.title}>
+      {t.templates.subtitle}
     </SectionHeading>
 
     <ul class="mt-14 grid gap-8 md:grid-cols-3">
       {
-        templates.map((t) => (
-          <li class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-all hover:-translate-y-1 hover:border-accent/60 motion-reduce:hover:translate-y-0">
-            <div class="border-b border-line bg-base/70 px-4 py-3" aria-hidden="true">
-              <div class="flex items-center gap-1.5">
-                <span class="size-2.5 rounded-full bg-line" />
-                <span class="size-2.5 rounded-full bg-line" />
-                <span class="size-2.5 rounded-full bg-line" />
-                <span class="ml-3 truncate font-mono text-xs text-muted">{t.title.toLowerCase()}.coderhn.dev</span>
-              </div>
-              <div class="mt-4 space-y-2 pb-2">
-                <div class="h-3 w-2/3 rounded bg-accent/40 transition-colors group-hover:bg-accent/70" />
-                <div class="h-2 w-full rounded bg-line" />
-                <div class="h-2 w-5/6 rounded bg-line" />
-                <div class="mt-3 grid grid-cols-3 gap-2">
-                  <div class="h-10 rounded bg-line/70" />
-                  <div class="h-10 rounded bg-line/70" />
-                  <div class="h-10 rounded bg-line/70" />
+        t.templates.items.map((tpl) => {
+          const demoUrl = templateDemos[tpl.id];
+          return (
+            <li class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-all hover:-translate-y-1 hover:border-accent/60 motion-reduce:hover:translate-y-0">
+              <div class="border-b border-line bg-base/70 px-4 py-3" aria-hidden="true">
+                <div class="flex items-center gap-1.5">
+                  <span class="size-2.5 rounded-full bg-line" />
+                  <span class="size-2.5 rounded-full bg-line" />
+                  <span class="size-2.5 rounded-full bg-line" />
+                  <span class="ml-3 truncate font-mono text-xs text-muted">{tpl.id}.coderhn.dev</span>
+                </div>
+                <div class="mt-4 space-y-2 pb-2">
+                  <div class="h-3 w-2/3 rounded bg-accent/40 transition-colors group-hover:bg-accent/70" />
+                  <div class="h-2 w-full rounded bg-line" />
+                  <div class="h-2 w-5/6 rounded bg-line" />
+                  <div class="mt-3 grid grid-cols-3 gap-2">
+                    <div class="h-10 rounded bg-line/70" />
+                    <div class="h-10 rounded bg-line/70" />
+                    <div class="h-10 rounded bg-line/70" />
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="flex flex-1 flex-col p-6">
-              <p class="font-mono text-xs text-cyan">{t.sector}</p>
-              <h3 class="mt-2 text-xl font-semibold">{t.title}</h3>
-              <p class="mt-2 flex-1 text-sm text-muted">{t.detail}</p>
-              <ul class="mt-4 flex flex-wrap gap-2">
-                {t.stack.map((s) => (
-                  <li class="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">{s}</li>
-                ))}
-              </ul>
-              <div class="mt-6 flex gap-4 text-sm font-semibold">
-                {t.demoUrl ? (
-                  <a href={t.demoUrl} target="_blank" rel="noopener" class="text-accent hover:text-cyan">
-                    Ver demo en vivo <span aria-hidden="true">↗</span>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="font-mono text-xs text-cyan">{tpl.sector}</p>
+                <h3 class="mt-2 text-xl font-semibold">{tpl.title}</h3>
+                <p class="mt-2 flex-1 text-sm text-muted">{tpl.detail}</p>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {tpl.stack.map((s) => (
+                    <li class="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">{s}</li>
+                  ))}
+                </ul>
+                <div class="mt-6 flex gap-4 text-sm font-semibold">
+                  {demoUrl ? (
+                    <a href={demoUrl} target="_blank" rel="noopener" class="text-accent hover:text-cyan">
+                      {t.templates.liveDemo} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span class="text-muted">{t.templates.comingSoon}</span>
+                  )}
+                  <a
+                    href={whatsapp(t.wa.template(tpl.title, tpl.sector))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ml-auto text-neutral hover:text-cyan"
+                  >
+                    {t.templates.want}
                   </a>
-                ) : (
-                  <span class="text-muted">Demo próximamente</span>
-                )}
-                <a
-                  href={whatsapp(`Hola CoderHN, me interesa la plantilla ${t.title} (${t.sector}).`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="ml-auto text-neutral hover:text-cyan"
-                >
-                  La quiero
-                </a>
+                </div>
               </div>
-            </div>
-          </li>
-        ))
+            </li>
+          );
+        })
       }
     </ul>
   </div>

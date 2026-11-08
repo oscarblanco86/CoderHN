@@ -2,20 +2,54 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fira-code";
 
+/* `dark:` sigue al atributo data-theme del <html>, no solo al sistema. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
- * Tailwind v4: la configuración del tema vive aquí (CSS-first),
- * reemplaza al antiguo tailwind.config.mjs.
- * Genera utilidades como bg-base, bg-card, text-accent, font-mono, etc.
+ * Paleta por tema. El script inline de Layout.astro fija data-theme antes del
+ * primer pintado (sin FOUC). Modo oscuro = valor por defecto.
  */
-@theme {
-  --color-base: #0f172a;
-  --color-card: #1e293b;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-cyan: #22d3ee;
-  --color-neutral: #f8fafc;
-  --color-muted: #94a3b8;
-  --color-line: #334155;
+:root,
+[data-theme="dark"] {
+  --base: #0f172a;
+  --card: #1e293b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --cyan: #00b4d8;
+  --neutral: #f8fafc;
+  --muted: #94a3b8;
+  --line: #334155;
+  --grid: #1e293b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --base: #f8fafc;
+  --card: #ffffff;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --cyan: #0284c7;
+  --neutral: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --grid: #e2e8f0;
+  color-scheme: light;
+}
+
+/*
+ * Tailwind v4 (CSS-first): `inline` hace que las utilidades (bg-base, text-cyan,
+ * border-line/60…) referencien las variables, así cambian con el tema.
+ */
+@theme inline {
+  --color-base: var(--base);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-cyan: var(--cyan);
+  --color-neutral: var(--neutral);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-grid: var(--grid);
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code Variable", ui-monospace, SFMono-Regular, monospace;
@@ -25,11 +59,11 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: dark;
   }
 
   body {
     @apply bg-base text-neutral font-sans antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   :focus-visible {
@@ -40,5 +74,8 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  body {
+    transition: none;
   }
 }

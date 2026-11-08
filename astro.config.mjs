@@ -9,4 +9,10 @@ export default defineConfig({
   output: 'server',
   vite: {    plugins: [tailwindcss()],  },
   site: 'https://coderhn.dev',
+  // Español en la raíz (/), inglés bajo /en/.
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
 });

@@ -1,5 +1,10 @@
 ---
 import { siteInfo } from "../consts/site-info";
+import { languages } from "../i18n/ui";
+import { getLang, homePath, useTranslations } from "../i18n/utils";
+// Vite resuelve la misma URL con hash que usa el @font-face → el preload coincide.
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import firaWoff2 from "@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 
 interface Props {
@@ -7,18 +12,32 @@ interface Props {
   description?: string;
   image?: string;
   type?: "website" | "article";
+  /** true si la página existe en ambos idiomas (emite hreflang y og:locale:alternate). */
+  translated?: boolean;
 }
 
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
 const {
-  title = siteInfo.title,
-  description = siteInfo.description,
+  title = t.meta.title,
+  description = t.meta.description,
   image = siteInfo.ogImage,
   type = "website",
+  translated = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(siteInfo.url);
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(image, site).href;
+
+const alternates = translated
+  ? (Object.keys(languages) as (keyof typeof languages)[]).map((l) => ({
+      lang: l,
+      href: new URL(homePath(l), site).href,
+      ogLocale: useTranslations(l).meta.ogLocale,
+    }))
+  : [];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,28 +45,55 @@ const jsonLd = {
   name: siteInfo.name,
   url: siteInfo.url,
   image: ogImage,
-  description: siteInfo.description,
+  description: t.meta.description,
+  inLanguage: lang,
   areaServed: { "@type": "Country", name: "Honduras" },
   sameAs: [siteInfo.blogUrl],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Anti-FOUC: fija el tema antes del primer pintado. Debe ir primero en <head>. -->
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
     <meta name="theme-color" content="#0F172A" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL(homePath("es"), site).href} />}
+
+    <!-- Fuentes: preload del subset latino; @font-face usa font-display: swap (no bloquea el render). -->
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={firaWoff2} as="font" type="font/woff2" crossorigin fetchpriority="low" />
 
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteInfo.name} />
-    <meta property="og:locale" content={siteInfo.locale} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    {
+      alternates
+        .filter((a) => a.lang !== lang)
+        .map((a) => <meta property="og:locale:alternate" content={a.ogLocale} />)
+    }
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -55,7 +101,7 @@ const jsonLd = {
     <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:width" content={String(siteInfo.ogImageWidth)} />
     <meta property="og:image:height" content={String(siteInfo.ogImageHeight)} />
-    <meta property="og:image:alt" content={`${siteInfo.name} — Infraestructura digital`} />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />

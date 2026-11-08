@@ -1,20 +1,22 @@
 ---
-import { digitalKit, whatsapp } from "../../consts/site-info";
+import { digitalKit, sectionIds, whatsapp } from "../../consts/site-info";
+import { getLang, useTranslations } from "../../i18n/utils";
 import SectionHeading from "./SectionHeading.astro";
 
-const ctaUrl = whatsapp("Hola CoderHN, quiero activar el Kit de Presencia Digital ($180 USD).");
+const t = useTranslations(getLang(Astro.currentLocale));
+const ctaUrl = whatsapp(t.wa.kitActivate(digitalKit.price, digitalKit.currency));
 ---
 
-<section id="kit-digital" class="py-24" aria-labelledby="kit-title">
+<section id={sectionIds.services} class="py-24" aria-labelledby="kit-title">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <SectionHeading id="kit-title" eyebrow="// 01 · Kit de Presencia Digital" title="Todo lo que tu empresa necesita para verse profesional">
-      Un solo paquete, un solo precio. Tu marca con dominio propio, correo corporativo y sitio web en 24 horas.
+    <SectionHeading id="kit-title" eyebrow={t.kit.eyebrow} title={t.kit.title}>
+      {t.kit.subtitle}
     </SectionHeading>
 
     <div class="mx-auto mt-14 grid max-w-5xl overflow-hidden rounded-2xl border border-accent/40 bg-card shadow-2xl shadow-accent/10 lg:grid-cols-5">
       <ul class="space-y-6 p-8 sm:p-10 lg:col-span-3">
         {
-          digitalKit.features.map((f) => (
+          t.kit.features.map((f) => (
             <li class="flex gap-4">
               <svg class="mt-0.5 size-6 flex-none text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="m4.5 12.75 6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -29,19 +31,19 @@ const ctaUrl = whatsapp("Hola CoderHN, quiero activar el Kit de Presencia Digita
       </ul>
 
       <div class="flex flex-col justify-center border-t border-line bg-base/60 p-8 text-center sm:p-10 lg:col-span-2 lg:border-t-0 lg:border-l">
-        <p class="text-sm font-medium text-muted">Pago único · primer año</p>
+        <p class="text-sm font-medium text-muted">{t.kit.priceNote}</p>
         <p class="mt-4 flex items-baseline justify-center gap-2">
           <span class="text-5xl font-extrabold tracking-tight">${digitalKit.price}</span>
           <span class="text-sm font-semibold text-muted">{digitalKit.currency}</span>
         </p>
-        <p class="mt-2 text-xs text-muted">o su equivalente en Lempiras</p>
+        <p class="mt-2 text-xs text-muted">{t.kit.localCurrency}</p>
         <a
           href={ctaUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-8 block rounded-lg bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-hover"
         >
-          Activar en 24 horas
+          {t.kit.cta}
         </a>
         <p class="mt-4 font-mono text-xs text-muted">SPF ✓ DKIM ✓ DMARC ✓</p>
       </div>

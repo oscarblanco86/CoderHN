@@ -1,0 +1,21 @@
+---
+import { getLang, homePath, otherLang, useTranslations } from "../i18n/utils";
+
+// Solo la home está traducida: el switch lleva a la home del otro idioma.
+const lang = getLang(Astro.currentLocale);
+const target = otherLang(lang);
+const t = useTranslations(lang);
+---
+
+<a
+  href={homePath(target)}
+  hreflang={target}
+  lang={target}
+  aria-label={t.header.switchLang}
+  title={t.header.switchLang}
+  class="inline-flex h-10 items-center rounded-lg px-2.5 font-mono text-xs font-semibold text-muted transition-colors hover:bg-card hover:text-neutral"
+>
+  <span class={lang === "es" ? "text-cyan" : ""}>ES</span>
+  <span class="mx-1 text-line" aria-hidden="true">/</span>
+  <span class={lang === "en" ? "text-cyan" : ""}>EN</span>
+</a>

@@ -1,7 +1,19 @@
 ---
-import { siteInfo, navItems, whatsapp } from "../consts/site-info";
+import { siteInfo, sectionIds, whatsapp } from "../consts/site-info";
+import { getLang, homePath, useTranslations } from "../i18n/utils";
 
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const home = homePath(lang);
 const year = new Date().getFullYear();
+
+const links = [
+  { name: t.nav.services, href: `${home}#${sectionIds.services}` },
+  { name: t.nav.licenses, href: `${home}#${sectionIds.licenses}` },
+  { name: t.nav.templates, href: `${home}#${sectionIds.templates}` },
+  { name: t.nav.erp, href: `${home}#${sectionIds.erp}` },
+  { name: t.nav.privacy, href: "/politica-de-privacidad" },
+];
 ---
 
 <footer class="border-t border-line bg-base">
@@ -14,38 +26,30 @@ const year = new Date().getFullYear();
     >
       <div>
         <p class="font-mono text-sm text-cyan">blog.coderhn.dev</p>
-        <p class="mt-2 text-lg font-semibold text-pretty">
-          ¿Eres desarrollador o reclutador? Explora nuestro blog de ingeniería y proyectos Open Source
-        </p>
+        <p class="mt-2 text-lg font-semibold text-pretty">{t.footer.blogPitch}</p>
       </div>
-      <span class="flex-none font-semibold text-accent group-hover:text-cyan">Ir al blog <span aria-hidden="true">↗</span></span>
+      <span class="flex-none font-semibold text-accent group-hover:text-cyan">{t.footer.blogCta} <span aria-hidden="true">↗</span></span>
     </a>
 
     <div class="mt-12 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-      <a href="/" class="flex items-center gap-2 font-semibold">
+      <a href={home} class="flex items-center gap-2 font-semibold">
         <span class="font-mono font-bold text-cyan" aria-hidden="true">&lt;/&gt;</span>
         <span>Coder<span class="text-accent">HN</span></span>
       </a>
-      <nav aria-label="Pie de página">
+      <nav aria-label={t.footer.navLabel}>
         <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {navItems.map((item) => <li><a href={item.href} class="hover:text-neutral">{item.name}</a></li>)}
-          <li><a href="/politica-de-privacidad" class="hover:text-neutral">Privacidad</a></li>
-          <li><a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="hover:text-neutral">WhatsApp</a></li>
+          {links.map((item) => <li><a href={item.href} class="hover:text-neutral">{item.name}</a></li>)}
+          <li><a href={whatsapp(t.wa.default)} target="_blank" rel="noopener noreferrer" class="hover:text-neutral">WhatsApp</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="mt-10 space-y-3 border-t border-line pt-8 text-xs leading-relaxed text-muted">
-      <p>
-        Las marcas y nombres comerciales mencionados (incluyendo Windows, Office, Odoo) pertenecen a sus respectivos
-        titulares.
-      </p>
-      <p>
-        Los cálculos y fórmulas deportivas en nuestros repositorios educativos (incluyendo VDOT y zonas Karvonen) se
-        utilizan exclusivamente con fines académicos e investigativos, respetando los derechos de propiedad intelectual de
-        sus autores.
-      </p>
-      <p class="pt-2 font-mono">&copy; {year} {siteInfo.name} · Hecho en Honduras con Astro</p>
+      <p>{t.legal.licensing}</p>
+      <p>{t.legal.trademarks}</p>
+      <p>{t.legal.copyright}</p>
+      <p>{t.legal.academic}</p>
+      <p class="pt-2 font-mono">&copy; {year} {siteInfo.name} · {t.footer.madeIn}</p>
     </div>
   </div>
 </footer>
