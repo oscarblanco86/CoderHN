@@ -10,7 +10,7 @@ const es = {
   meta: {
     title: "CoderHN | Infraestructura Digital y Software para tu Negocio en Honduras",
     description:
-      "Dominios corporativos, correos profesionales, licencias oficiales de Microsoft, landing pages ultra-rápidas y Odoo ERP para empresas en Honduras.",
+      "Dominios corporativos, correos profesionales, licencias originales de Windows y Office, landing pages ultra-rápidas y Odoo ERP para empresas en Honduras.",
     ogLocale: "es_HN",
     ogImageAlt: "CoderHN — Infraestructura digital",
   },
@@ -50,7 +50,7 @@ const es = {
     titleHighlight: "Infraestructura Digital",
     titleEnd: "para tu Negocio",
     subtitle:
-      "Transformamos la presencia de tu empresa con dominios corporativos, correos profesionales, licencias oficiales y software a la medida.",
+      "Transformamos la presencia de tu empresa con dominios corporativos, correos profesionales, licencias originales y software a la medida.",
     primaryCta: "Cotizar Kit Digital",
     secondaryCta: "Ver Servicios",
   },
@@ -74,10 +74,10 @@ const es = {
   },
 
   licenses: {
-    eyebrow: "// 02 · Licencias Digitales Oficiales",
+    eyebrow: "// 02 · Licencias Digitales Originales",
     title: "Software original con activación digital",
     notice:
-      "Protege tu empresa contra ransomware y brechas de seguridad. Licencias 100% originales con garantía de activación directa por CoderHN.",
+      "Protege tu empresa contra ransomware y brechas de seguridad. Licencias 100% originales con garantía de activación respaldada por CoderHN.",
     cta: "Cotizar licencia",
     items: [
       {
@@ -102,7 +102,7 @@ const es = {
         name: "Microsoft 365 Empresa",
         vendor: "Microsoft",
         tag: "Suscripción",
-        detail: "Apps de Office, 1 TB en OneDrive y Teams para todo tu equipo.",
+        detail: "Suscripción por usuario con apps de Office, 1 TB en OneDrive y Teams. Te asesoramos en el plan y la configuración.",
       },
     ],
   },
@@ -191,7 +191,7 @@ const es = {
     licensing:
       "Licencias: CoderHN comercializa únicamente licencias de software originales para activación digital. No distribuimos, instalamos ni damos soporte a software sin licencia, claves no autorizadas ni herramientas de activación ilegítimas.",
     trademarks:
-      "Marcas: Windows, Office, Microsoft 365 y Odoo son marcas de sus respectivos titulares. Su mención es solo descriptiva y no implica patrocinio ni afiliación.",
+      "Marcas: Windows, Office, Microsoft 365 y Odoo son marcas de sus respectivos titulares. Su mención es solo descriptiva y no implica patrocinio, afiliación ni relación de distribución autorizada con sus titulares.",
     copyright:
       "Derechos de autor: el contenido, diseño y código de este sitio y de nuestras plantillas están protegidos. Prohibida su reproducción total o parcial sin autorización escrita.",
     academic:
@@ -205,7 +205,7 @@ const en: Dictionary = {
   meta: {
     title: "CoderHN | Digital Infrastructure & Software for Your Business in Honduras",
     description:
-      "Corporate domains, professional email, genuine Microsoft licenses, ultra-fast landing pages and Odoo ERP for businesses in Honduras.",
+      "Corporate domains, professional email, genuine Windows and Office licenses, ultra-fast landing pages and Odoo ERP for businesses in Honduras.",
     ogLocale: "en_US",
     ogImageAlt: "CoderHN — Digital infrastructure",
   },
@@ -269,10 +269,10 @@ const en: Dictionary = {
   },
 
   licenses: {
-    eyebrow: "// 02 · Official Digital Licenses",
+    eyebrow: "// 02 · Genuine Digital Licenses",
     title: "Genuine software with digital activation",
     notice:
-      "Protect your business against ransomware and security breaches. 100% genuine licenses with direct activation guaranteed by CoderHN.",
+      "Protect your business against ransomware and security breaches. 100% genuine licenses with an activation guarantee backed by CoderHN.",
     cta: "Get a quote",
     items: [
       {
@@ -297,7 +297,7 @@ const en: Dictionary = {
         name: "Microsoft 365 Business",
         vendor: "Microsoft",
         tag: "Subscription",
-        detail: "Office apps, 1 TB of OneDrive and Teams for your whole team.",
+        detail: "Per-user subscription with Office apps, 1 TB of OneDrive and Teams. We help you choose the plan and set it up.",
       },
     ],
   },
@@ -386,7 +386,7 @@ const en: Dictionary = {
     licensing:
       "Licensing: CoderHN sells only genuine software licenses for digital activation. We do not distribute, install or support unlicensed software, unauthorized keys or illegitimate activation tools.",
     trademarks:
-      "Trademarks: Windows, Office, Microsoft 365 and Odoo are trademarks of their respective owners. They are mentioned for descriptive purposes only and do not imply sponsorship or affiliation.",
+      "Trademarks: Windows, Office, Microsoft 365 and Odoo are trademarks of their respective owners. They are mentioned for descriptive purposes only and do not imply sponsorship, affiliation or an authorized distribution relationship with their owners.",
     copyright:
       "Copyright: the content, design and code of this site and our templates are protected. Reproduction in whole or in part without written permission is prohibited.",
     academic:
