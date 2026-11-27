@@ -12,6 +12,7 @@ const links = [
   { name: t.nav.licenses, href: `${home}#${sectionIds.licenses}` },
   { name: t.nav.templates, href: `${home}#${sectionIds.templates}` },
   { name: t.nav.erp, href: `${home}#${sectionIds.erp}` },
+  { name: t.nav.aiPortfolio, href: siteInfo.aiPortfolioUrl, external: true },
   { name: t.nav.privacy, href: "/politica-de-privacidad" },
 ];
 ---
@@ -38,7 +39,7 @@ const links = [
       </a>
       <nav aria-label={t.footer.navLabel}>
         <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {links.map((item) => <li><a href={item.href} class="hover:text-neutral">{item.name}</a></li>)}
+          {links.map((item) => <li><a href={item.href} class="hover:text-neutral" {...(item.external ? { target: "_blank", rel: "noopener" } : {})}>{item.name}</a></li>)}
           <li><a href={whatsapp(t.wa.default)} target="_blank" rel="noopener noreferrer" class="hover:text-neutral">WhatsApp</a></li>
         </ul>
       </nav>
