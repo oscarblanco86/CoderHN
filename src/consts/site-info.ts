@@ -8,6 +8,7 @@ export const siteInfo = {
   ogImageWidth: 1536,
   ogImageHeight: 1024,
   blogUrl: "https://blog.coderhn.dev",
+  aiPortfolioUrl: "https://portfolio.coderhn.dev",
 };
 
 // Número armado en tiempo de build para no dejarlo literal en el código fuente.

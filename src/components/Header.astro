@@ -14,6 +14,7 @@ const navItems = [
   { name: t.nav.licenses, href: `${home}#${sectionIds.licenses}` },
   { name: t.nav.templates, href: `${home}#${sectionIds.templates}` },
   { name: t.nav.erp, href: `${home}#${sectionIds.erp}` },
+  { name: t.nav.aiPortfolio, href: siteInfo.aiPortfolioUrl, external: true },
   { name: t.nav.blog, href: siteInfo.blogUrl, external: true },
 ];
 
@@ -27,7 +28,7 @@ const linkClass = "text-sm font-medium text-muted hover:text-neutral transition-
       <span class="text-lg tracking-tight">Coder<span class="text-accent">HN</span></span>
     </a>
 
-    <ul class="hidden items-center gap-8 lg:flex">
+    <ul class="hidden items-center gap-6 lg:flex xl:gap-8">
       {
         navItems.map((item) => (
           <li>
